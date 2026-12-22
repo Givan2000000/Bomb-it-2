@@ -1,0 +1,19 @@
+{
+  "name": "bombitport",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bomb It 2 (SWF) widescreen para Windows, rodando via Ruffle com controles adaptados para gamepad e teclado",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/embed-assets.mjs",
+    "ipk": "node tools/embed-assets.mjs && node tools/pack-ipk.mjs",
+    "serve": "node tools/embed-assets.mjs && python3 -m http.server 8080 --directory build/app",
+    "pack:windows": "bash tools/pack-windows.sh"
+  },
+  "dependencies": {
+    "@ruffle-rs/ruffle": "0.8.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

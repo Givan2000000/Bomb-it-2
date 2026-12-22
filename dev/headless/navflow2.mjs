@@ -1,0 +1,15 @@
+import {launch} from './lib.mjs';
+const {b,page}=await launch();
+await page.addInitScript(()=>{const mk=()=>({pressed:false,value:0});window.__pad={id:'fake',index:0,connected:true,mapping:'standard',buttons:Array.from({length:17},mk),axes:[0,0,0,0]};navigator.getGamepads=()=>[window.__pad,null,null,null];});
+const press=async(i,ms=200)=>{await page.evaluate(i=>{__pad.buttons[i].pressed=true;__pad.buttons[i].value=1},i);await page.waitForTimeout(ms);await page.evaluate(i=>{__pad.buttons[i].pressed=false;__pad.buttons[i].value=0},i);await page.waitForTimeout(600)};
+const wait=(s,t=25000)=>page.waitForFunction(s=>__bomb.nav.screen===s&&__bomb.nav.on,s,{timeout:t}).then(()=>true,()=>false);
+await page.goto('http://localhost:8080/?auto=1&hd=2');
+await page.waitForFunction(()=>window.__ready,{timeout:60000});
+console.log('title',await wait('title',40000));
+await press(0); console.log('settings',await wait('settings',40000));
+await page.evaluate(()=>{__bomb.nav.idx=14}); await press(0); console.log('dropdown',await wait('dropdown',30000));
+await press(1); console.log('fecha dropdown -> settings',await wait('settings',30000));
+await press(1); console.log('B volta ao title',await wait('title',30000));
+await page.evaluate(()=>{__bomb.nav.idx=2}); await press(0); console.log('controls',await wait('controls',30000));
+await page.evaluate(()=>{__bomb.nav.idx=3}); await press(0); console.log('powerups',await wait('powerups',30000));
+await b.close();

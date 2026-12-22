@@ -1,0 +1,18 @@
+Bomb It 2 - widescreen 16:9 (Windows)
+
+Abra BombIt.exe (tela cheia) ou Jogar-janela.bat (janela). F11 alterna tela cheia; F12 abre o console.
+Controles: gamepads 1-4 (D-pad/analogico, A = bomba/confirmar, B = voltar nos menus), navegacao por foco
+nos menus e teclado.
+Teclado: P1 WASD+Espaco | P2 setas+Enter | P3 IJKL+O | P4 TFGH+R.
+Bomba relogio (item REMOTE BOMB): botao dedicado, RT no controle; teclado P1 E | P2 Ctrl direito (P3 U | P4 B).
+Plantar e apertar de novo detona; a bomba normal continua no botao de sempre.
+Conecte o controle ANTES de abrir (ou aperte um botao nele com a janela em foco).
+
+Opcoes de linha de comando: --windowed (janela), --query=hd=2 (qualidade dos graficos 1-3; padrao 3),
+--debug (mostra o painel de diagnostico), --cursor (mostra o cursor do mouse; por padrao ele fica oculto sobre o jogo). O arquivo bombit-log.txt (ao lado do BombIt.exe) registra
+foco, gamepads vistos e erros: envie-o se algo nao funcionar.
+
+Observacoes: o Windows pode mostrar o aviso do SmartScreen (executavel nao assinado): Mais informacoes >
+Executar assim mesmo. hd=4 NAO funciona (erro "Invalid BitmapData" no Ruffle). O modo de renderizacao
+"canvas" tambem nao funciona com este jogo (BitmapData.draw nao suportado).
+Base: Electron (licencas em LICENSE e LICENSES.chromium.html) + Ruffle 0.8.0 dentro do app.
