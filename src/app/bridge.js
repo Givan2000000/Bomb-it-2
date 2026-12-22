@@ -4,8 +4,7 @@
 'use strict';
 var GW=780,GH=450,PT=(navigator.language||'pt').toLowerCase().indexOf('pt')===0;
 var log=window.__log||function(){};
-var IS_TV=/web0s|webos|netcast/i.test(navigator.userAgent);
-var CFG={nav:!IS_TV,q:'best',fps:0,r:'auto',v:2};   // v2: qualidade máxima por padrão (q=best, fps=0 -> a do SWF, 120, render GPU, hd=3)
+var CFG={nav:true,q:'best',fps:0,r:'auto',v:2};   // v2: qualidade máxima por padrão (q=best, fps=0 -> a do SWF, 120, render GPU, hd=3)
 try{var _c=JSON.parse(localStorage.getItem('bomb_cfg')||'null');if(_c){if(typeof _c.nav==='boolean')CFG.nav=_c.nav;if(_c.v===2){if(['low','medium','high','best'].indexOf(_c.q)>=0)CFG.q=_c.q;if([0,30,60,120].indexOf(_c.fps)>=0)CFG.fps=_c.fps}if(_c.r==='canvas')CFG.r='canvas'}}catch(x){}
 function saveCfg(){try{localStorage.setItem('bomb_cfg',JSON.stringify(CFG))}catch(x){}}
 var $=function(id){return document.getElementById(id)};
@@ -158,7 +157,7 @@ function navDraw(now){
   nav.el.style.display='block';nav.el.style.width=w+'px';nav.el.style.height=h+'px';
   nav.el.style.transform='translate('+(r.x+b.x*r.s-w/2)+'px,'+(r.y+b.y*r.s-h/2)+'px)';
 }
-if(NAV_ON)nav.navTimer=setInterval(function(){if(!document.hidden)navScan()},IS_TV?800:400);
+if(NAV_ON)nav.navTimer=setInterval(function(){if(!document.hidden)navScan()},400);
 
 /* ---------------- avisos na tela ---------------- */
 var toastT=0;
@@ -169,7 +168,6 @@ function schemeName(){
   if(scheme==='2P') return PT?'2 jogadores: J1 = controle 1 (WASD + Espaço) · J2 = controle 2 (setas + Enter)':'2 players: P1 = pad 1 (WASD + Space) · P2 = pad 2 (arrows + Enter)';
   return PT?'1 jogador: setas + Espaço':'1 player: arrows + Space';
 }
-var menuArm=0;
 function closeApp(){window.close()}
 function goMenu(){toast(PT?'Voltando ao menu…':'Back to the menu…',1500);setTimeout(function(){location.reload()},350)}
 function toggleScheme(){
@@ -185,23 +183,18 @@ function helpText(){return PT
   :'<b>D-pad / stick</b> move · <b>A / B / X</b> bomb &amp; confirm · <b>RT</b> clock (remote) bomb · <b>Right stick</b> (or hold <b>LB</b> + D-pad) moves the cursor · <b>A</b> clicks · <b>Start</b> pause · <b>Select / Y</b> toggles 1P/2P/3P/4P · <b>Hold Start</b> (1.5 s) back to menu · <b>Select + Start</b> closes the game'}
 
 /* ---------------- teclado real ---------------- */
-var remoteEnter=false;
+var enterHeld=false;
 function onRealKey(e){
   if(e.__syn||!e.isTrusted)return;
   var down=e.type==='keydown',kc=e.keyCode;
-  if(nav.on&&kc===461){
-    if(NAV_SCREENS[nav.screen].back<0&&!NAV_SCREENS[nav.screen].backXY)return;
-    e.preventDefault();e.stopImmediatePropagation();if(down&&!e.repeat)navBack(performance.now());return;}
   if(navCapt()&&(kc>=37&&kc<=40||kc===13)){
     e.preventDefault();e.stopImmediatePropagation();
     if(down&&!e.repeat){if(kc===13){if(!cur.active)navActivate(performance.now())}else navMove(kc===39?1:kc===37?-1:0,kc===40?1:kc===38?-1:0)}
     return;}
-  if(kc===461||e.code==='Escape'){
+  if(e.code==='Escape'){
     e.preventDefault();e.stopImmediatePropagation();if(down&&!e.repeat)pause();return;}
-  if(kc===405){e.preventDefault();if(down&&!e.repeat){var tn=performance.now();if(tn<menuArm)goMenu();else{menuArm=tn+3000;toast(PT?'Amarelo de novo: voltar ao menu':'Yellow again: back to the menu',3000)}}return;}
-  if(kc===403){e.preventDefault();if(down&&!e.repeat)toggleScheme();return;}
   if(kc===13&&scheme==='1P'){
-    e.preventDefault();e.stopImmediatePropagation();remoteEnter=down;}
+    e.preventDefault();e.stopImmediatePropagation();enterHeld=down;}
 }
 window.addEventListener('keydown',onRealKey,true);window.addEventListener('keyup',onRealKey,true);
 var rp=null;
@@ -283,7 +276,7 @@ function frame(now){
     if(!bomb&&cur.down&&pb.wasClick){clickEdge='up'}
     if(bomb&&cur.active)pb.wasClick=true;else if(!bomb)pb.wasClick=false;
   }
-  if(remoteEnter&&scheme==='1P')want.Space=1;
+  if(enterHeld&&scheme==='1P')want.Space=1;
   if(curMoved||clickEdge)cur.t=now;
   if(cur.active&&now-cur.t>10000){cur.active=0}
   var el=$('cur');
@@ -368,9 +361,6 @@ function ready(){
   var showModes=function(){$('modes').innerHTML=(PT?'Foco por controle: <b>':'Gamepad focus: <b>')+(CFG.nav?'ON':'OFF')+'</b> · '+(PT?'qualidade: <b>':'quality: <b>')+CFG.q+'</b> · <b>◀ ▶</b> fps = <b>'+(CFG.fps||'SWF')+'</b> · render: <b>'+CFG.r+'</b>'};
   showModes();
   var go=function(e){
-    if(e&&e.type==='keydown'&&e.keyCode===404){e.preventDefault();CFG.nav=!CFG.nav;saveCfg();location.reload();return}
-    if(e&&e.type==='keydown'&&e.keyCode===403){e.preventDefault();CFG.r=CFG.r==='auto'?'canvas':'auto';saveCfg();showModes();return}
-    if(e&&e.type==='keydown'&&e.keyCode===406){e.preventDefault();var QL=['low','medium','high','best'];CFG.q=QL[(QL.indexOf(CFG.q)+1)%4];saveCfg();showModes();return}
     if(e&&e.type==='keydown'&&(e.keyCode===37||e.keyCode===39)){e.preventDefault();var L=[30,60,120,0],k=L.indexOf(CFG.fps);CFG.fps=L[(k+(e.keyCode===39?1:3))%4];saveCfg();showModes();return}
     if(e&&e.type==='keydown'&&[13,32].indexOf(e.keyCode)<0)return;
     window.removeEventListener('keydown',go,true);window.removeEventListener('pointerdown',go,true);clearInterval(poll);

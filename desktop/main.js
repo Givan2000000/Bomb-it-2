@@ -1,4 +1,4 @@
-// Bomb It (widescreen) para desktop: serve a pasta web/ (mesmo app da TV, com bridge.js/gamepads) em 127.0.0.1 e abre no Chromium do Electron.
+// Bomb It (widescreen) para desktop: serve a pasta web/ (o app web com bridge.js/gamepads) em 127.0.0.1 e abre no Chromium do Electron.
 const {app,BrowserWindow,Menu,globalShortcut}=require('electron');
 const http=require('http'),fs=require('fs'),path=require('path');
 app.commandLine.appendSwitch('autoplay-policy','no-user-gesture-required');
