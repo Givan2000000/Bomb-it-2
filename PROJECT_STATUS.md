@@ -3,6 +3,16 @@
 Última atualização: 2026-12-22 · branch de trabalho: `arremesso` (antiga `fixing`; correções da bomba relógio e Select+Start já na `main`).
 Este arquivo existe para que o trabalho continue em **outra sessão ou outra conta** sem depender de arquivos de uma conversa. Veja também [`docs/SCREENS.md`](docs/SCREENS.md), [`docs/HD_RENDER.md`](docs/HD_RENDER.md), [`docs/MULTIPLAYER_4P.md`](docs/MULTIPLAYER_4P.md).
 
+## Tarefa em andamento (pedida em 2026-12-22): arremesso de bomba no RB
+
+Comportamento pedido pelo autor:
+- O jogador encosta na bomba, vira para ela e aperta **RB** (botão 5 do gamepad); a bomba pula o bloco (ou a sequência de blocos) até a primeira casa livre.
+- Só funciona com a **luva vermelha**. Empurrar a bomba **não** arremessa (o autor recusou o arremesso automático).
+- RT continua sendo a bomba relógio; A/B/X, a bomba normal.
+
+Referência (só a arte e a lógica do voo, **não** o gatilho automático): https://github.com/Givan2000000/bombo , branch `arremesso`, commits `79834f0` e `3578585`.
+Cuidado: recompilar `AbstractRobot.as` inteiro já quebrou a coleta de itens neste projeto; evite ou teste a coleta.
+
 ## Estado atual
 
 - Jogo recompilado (`assets/1123-4p.swf`) em **16:9 (palco 780×450)**, mapas de 23 colunas, **até 4 jogadores** e gráficos em alta resolução (`hd`, padrão **3**).
