@@ -1,6 +1,7 @@
 package actionSprite
 {
    import flash.display.Stage;
+   import flash.events.Event;
    import flash.events.KeyboardEvent;
    
    public class Person extends Dominate
@@ -223,6 +224,16 @@ package actionSprite
       
       private function remoteBomb() : void
       {
+         var _loc2_:int = 0;
+         while(_loc2_ < _robot.bombArr.length)
+         {
+            if(_robot.bombArr[_loc2_] as TelecontrolBomb)
+            {
+               _robot.bombArr[_loc2_].dispatchEvent(new Event("_Blast"));
+               return;
+            }
+            _loc2_++;
+         }
          var _loc1_:TelecontrolProp = _robot.weaponObj as TelecontrolProp;
          if(_loc1_ != null)
          {
