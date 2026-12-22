@@ -7,6 +7,7 @@ Este arquivo existe para que o trabalho continue em **outra sessão ou outra con
 
 - **Uma só luva, a branca** (`BombShoes.as`): chuta a bomba ao empurrar e arremessa com **RB**. A luva vermelha foi removida a pedido do autor (demorava a aparecer).
 - O RB arremessa a bomba à frente por cima do bloco (ou da sequência) até a primeira casa livre. Com um bloco logo depois da bomba, o chute não age. Empurrar **não** arremessa.
+- A bomba **embaixo do robô** também é arremessada na direção do olhar: cai na primeira casa livre a partir de 2 casas à frente (se não houver, na vizinha). Testado no navegador (J1, para a direita).
 - Teclas internas: J1 `Q`, J2 `Shift`, J3 `P`, J4 `Y`. A IA não arremessa.
 - Testado no navegador (J1, cenário montado): arremessa soltando ou segurando a direção. Não retestados: chute em caminho livre, J2–J4.
 

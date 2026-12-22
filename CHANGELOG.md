@@ -3,6 +3,7 @@
 Formato: mais recente primeiro. Mudanças de comportamento do jogo/app devem ser listadas aqui.
 
 ## [Não lançado]
+- **Arremesso da bomba embaixo do robô (RB)**: a bomba na casa do robô (ou ainda parcialmente embaixo dele) é arremessada na direção do olhar e cai na primeira casa livre a partir de 2 casas à frente (se não houver, na casa vizinha). Antes só a bomba à frente, com um bloco depois, era arremessada. Fonte: `BombShoes.as`.
 - **Luva branca chuta e arremessa**: empurrar chuta; **RB** arremessa a bomba à frente por cima dos blocos. Fontes: `BombShoes.as`, `Person.as`, `Game.as`, `Bomb.as`, `bridge.js`.
 - **Somente Windows**: removidos o empacotamento e os arquivos do alvo anterior, além do código específico dele em `bridge.js`.
 > Nota (2026-12-17): as branches citadas nas entradas abaixo (`title-focustest1`, `wip/title-focus`, `wip/pixel-grab`) foram unificadas na `main` e apagadas; o conteúdo de todas está na `main`.
