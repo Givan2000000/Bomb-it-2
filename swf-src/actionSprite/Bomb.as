@@ -110,6 +110,19 @@ package actionSprite
          _shootFuncDeputize = param1;
       }
       
+      internal function setCell(param1:int, param2:int) : void
+      {
+         _currentX = param1;
+         _currentY = param2;
+      }
+      
+      internal function toTopLayer() : void
+      {
+         _mainContainer.removeChild(_container);
+         _mainContainer = _game.getDisArr(_map.mapHei - 1).getChildAt(2) as Sprite;
+         _mainContainer.addChild(_container);
+      }
+      
       internal function startFly() : void
       {
          engineArr.push(kickedFly);

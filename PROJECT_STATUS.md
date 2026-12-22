@@ -3,15 +3,12 @@
 Última atualização: 2026-12-22 · branch de trabalho: `arremesso` (antiga `fixing`; correções da bomba relógio e Select+Start já na `main`).
 Este arquivo existe para que o trabalho continue em **outra sessão ou outra conta** sem depender de arquivos de uma conversa. Veja também [`docs/SCREENS.md`](docs/SCREENS.md), [`docs/HD_RENDER.md`](docs/HD_RENDER.md), [`docs/MULTIPLAYER_4P.md`](docs/MULTIPLAYER_4P.md).
 
-## Tarefa em andamento (pedida em 2026-12-22): arremesso de bomba no RB
+## Arremesso no RB (implementado em 2026-12-22; falta o autor testar no Windows)
 
-Comportamento pedido pelo autor:
-- O jogador encosta na bomba, vira para ela e aperta **RB** (botão 5 do gamepad); a bomba pula o bloco (ou a sequência de blocos) até a primeira casa livre.
-- Só funciona com a **luva vermelha**. Empurrar a bomba **não** arremessa (o autor recusou o arremesso automático).
-- RT continua sendo a bomba relógio; A/B/X, a bomba normal.
-
-Referência (só a arte e a lógica do voo, **não** o gatilho automático): https://github.com/Givan2000000/bombo , branch `arremesso`, commits `79834f0` e `3578585`.
-Cuidado: recompilar `AbstractRobot.as` inteiro já quebrou a coleta de itens neste projeto; evite ou teste a coleta.
+- Luva vermelha (`PlaneProp.as`): encostar na bomba, virar para ela e apertar **RB**; ela pula o bloco (ou a sequência) até a primeira casa livre. Sem bloco depois da bomba, nada acontece. Empurrar **não** arremessa (decisão do autor).
+- Teclas internas: J1 `Q`, J2 `Shift`, J3 `P`, J4 `Y` (`Game.resetKey` → `Person.throwKey`).
+- A luva cai nos blocos alternada com a branca (nos modos que já tinham a branca). A IA não usa.
+- Testado no navegador com um cenário montado (J1): com luva arremessa, sem luva não. J2–J4 e o sorteio do item não foram testados.
 
 ## Estado atual
 

@@ -73,7 +73,7 @@ package actionSprite
             {
                _loc1_ = Math.floor(Math.random() * _mapMaster.propArr.length);
                _loc2_ = _mapMaster.propArr[_loc1_];
-               if(_loc2_ == PlaneProp || _loc2_ == BulldozerProp || _loc2_ == CarProp || _loc2_ == FrogProp)
+               if(_loc2_ == BulldozerProp || _loc2_ == CarProp || _loc2_ == FrogProp)
                {
                   if(_mapMaster.vehicleNum > 0)
                   {
@@ -86,7 +86,7 @@ package actionSprite
                      trace("交通工具超出上限...");
                      for each(_loc3_ in _mapMaster.propArr)
                      {
-                        if(_loc3_ == PlaneProp || _loc3_ == BulldozerProp || _loc3_ == CarProp || _loc3_ == FrogProp)
+                        if(_loc3_ == BulldozerProp || _loc3_ == CarProp || _loc3_ == FrogProp)
                         {
                            _mapMaster.propArr.splice(_mapMaster.propArr.indexOf(_loc3_),1);
                         }

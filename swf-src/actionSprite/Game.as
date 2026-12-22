@@ -872,16 +872,16 @@ package actionSprite
          switch(_gameMode)
          {
             case "arcade":
-               _mapPropArr.push(PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,BombShoes,BombShoes,BombShoes,BombShoes,BombShoes,BombShoes,BombShoes,BombShoes,NombrilProp,InvincibilityProp,LifeProp,SinkerProp,SinkerProp,LauncherProp,ThrowerProp,ThrowerProp,LaserGunProp,LaserGunProp,ShotgunProp,ShotgunProp,TelecontrolProp,MineProp);
+               _mapPropArr.push(PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,BombShoes,PlaneProp,BombShoes,PlaneProp,BombShoes,PlaneProp,BombShoes,PlaneProp,NombrilProp,InvincibilityProp,LifeProp,SinkerProp,SinkerProp,LauncherProp,ThrowerProp,ThrowerProp,LaserGunProp,LaserGunProp,ShotgunProp,ShotgunProp,TelecontrolProp,MineProp);
                break;
             case "kill":
                _mapPropArr.push(LauncherProp,LauncherProp,ThrowerProp,ThrowerProp,ThrowerProp,LaserGunProp,LaserGunProp,LaserGunProp,ShotgunProp,ShotgunProp,ShotgunProp,TelecontrolProp,TelecontrolProp,MineProp,MineProp,InvincibilityProp);
                break;
             case "collect":
-               _mapPropArr.push(PowProp,PowProp,PowProp,PowProp,PowProp,NumProp,NumProp,NumProp,NumProp,NumProp,SpeedProp,SpeedProp,BombShoes,BombShoes,NombrilProp,InvincibilityProp,SinkerProp,LauncherProp,ThrowerProp,LaserGunProp,ShotgunProp,TelecontrolProp,MineProp);
+               _mapPropArr.push(PowProp,PowProp,PowProp,PowProp,PowProp,NumProp,NumProp,NumProp,NumProp,NumProp,SpeedProp,SpeedProp,BombShoes,PlaneProp,NombrilProp,InvincibilityProp,SinkerProp,LauncherProp,ThrowerProp,LaserGunProp,ShotgunProp,TelecontrolProp,MineProp);
                break;
             case "color":
-               _mapPropArr.push(PowProp,PowProp,PowProp,PowProp,PowProp,NumProp,NumProp,NumProp,NumProp,NumProp,SpeedProp,SpeedProp,BombShoes,BombShoes,NombrilProp,InvincibilityProp,SinkerProp,LauncherProp,ThrowerProp,LaserGunProp,ShotgunProp,TelecontrolProp,MineProp);
+               _mapPropArr.push(PowProp,PowProp,PowProp,PowProp,PowProp,NumProp,NumProp,NumProp,NumProp,NumProp,SpeedProp,SpeedProp,BombShoes,PlaneProp,NombrilProp,InvincibilityProp,SinkerProp,LauncherProp,ThrowerProp,LaserGunProp,ShotgunProp,TelecontrolProp,MineProp);
          }
       }
       
@@ -934,12 +934,14 @@ package actionSprite
             _loc2_.upKey = _uiManager.uiHowToPlay.twoPTwoUpDate;
             _loc2_.downKey = _uiManager.uiHowToPlay.twoPTwoDownDate;
             _loc2_.remoteKey = 17;
+            _loc2_.throwKey = 16;
             _loc1_.bombKey = _uiManager.uiHowToPlay.twoPOneBombDate;
             _loc1_.leftKey = _uiManager.uiHowToPlay.twoPOneLeftDate;
             _loc1_.rightKey = _uiManager.uiHowToPlay.twoPOneRightDate;
             _loc1_.upKey = _uiManager.uiHowToPlay.twoPOneUpDate;
             _loc1_.downKey = _uiManager.uiHowToPlay.twoPOneDownDate;
             _loc1_.remoteKey = 69;
+            _loc1_.throwKey = 81;
             if(_playerNum >= 3 && _playerArr.length > 2)
             {
                _loc3_ = Person(_playerArr[2].command);
@@ -949,6 +951,7 @@ package actionSprite
                _loc3_.rightKey = 76;
                _loc3_.bombKey = 79;
                _loc3_.remoteKey = 85;
+               _loc3_.throwKey = 80;
             }
             if(_playerNum >= 4 && _playerArr.length > 3)
             {
@@ -959,6 +962,7 @@ package actionSprite
                _loc4_.rightKey = 72;
                _loc4_.bombKey = 82;
                _loc4_.remoteKey = 66;
+               _loc4_.throwKey = 89;
             }
          }
          else
@@ -969,6 +973,7 @@ package actionSprite
             _loc1_.upKey = _uiManager.uiHowToPlay.onePOneUpDate;
             _loc1_.downKey = _uiManager.uiHowToPlay.onePOneDownDate;
             _loc1_.remoteKey = 69;
+            _loc1_.throwKey = 81;
          }
          _uiManager.deleUiHowToPlay();
       }
