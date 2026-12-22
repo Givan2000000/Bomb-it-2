@@ -13,6 +13,7 @@ var $=function(id){return document.getElementById(id)};
 var KEYS={ArrowUp:['ArrowUp',38],ArrowDown:['ArrowDown',40],ArrowLeft:['ArrowLeft',37],ArrowRight:['ArrowRight',39],
   Space:[' ',32],Enter:['Enter',13],KeyW:['w',87],KeyA:['a',65],KeyS:['s',83],KeyD:['d',68],
   KeyI:['i',73],KeyJ:['j',74],KeyK:['k',75],KeyL:['l',76],KeyO:['o',79],KeyT:['t',84],KeyF:['f',70],KeyG:['g',71],KeyH:['h',72],KeyR:['r',82],
+  KeyQ:['q',81],ShiftRight:['Shift',16],KeyP:['p',80],KeyY:['y',89],   // arremesso: J1 Q · J2 Shift · J3 P · J4 Y
   KeyE:['e',69],ControlRight:['Control',17],KeyU:['u',85],KeyB:['b',66]};   // teclas da bomba relógio: J1 E · J2 Ctrl direito · J3 U · J4 B
 var P=null,cv=null,started=false;
 var npads=0;
@@ -179,8 +180,8 @@ function toggleScheme(){
   toast(schemeName(),3600)
 }
 function helpText(){return PT
-  ?'<b>Direcional / analógico</b> mover · <b>A / B / X</b> bomba e confirmar · <b>RT</b> bomba relógio · <b>Analógico direito</b> (ou segure <b>LB</b> + direcional) move o cursor · <b>A</b> clica · <b>Start</b> pausa · <b>Select / Y</b> alterna 1P/2P/3P/4P · <b>Segure Start</b> (1,5 s) volta ao menu · <b>Select + Start</b> fecha o jogo'
-  :'<b>D-pad / stick</b> move · <b>A / B / X</b> bomb &amp; confirm · <b>RT</b> clock (remote) bomb · <b>Right stick</b> (or hold <b>LB</b> + D-pad) moves the cursor · <b>A</b> clicks · <b>Start</b> pause · <b>Select / Y</b> toggles 1P/2P/3P/4P · <b>Hold Start</b> (1.5 s) back to menu · <b>Select + Start</b> closes the game'}
+  ?'<b>Direcional / analógico</b> mover · <b>A / B / X</b> bomba e confirmar · <b>RT</b> bomba relógio · <b>RB</b> arremessa (com a luva) · <b>Analógico direito</b> (ou segure <b>LB</b> + direcional) move o cursor · <b>A</b> clica · <b>Start</b> pausa · <b>Select / Y</b> alterna 1P/2P/3P/4P · <b>Segure Start</b> (1,5 s) volta ao menu · <b>Select + Start</b> fecha o jogo'
+  :'<b>D-pad / stick</b> move · <b>A / B / X</b> bomb &amp; confirm · <b>RT</b> clock (remote) bomb · <b>RB</b> throw (with the glove) · <b>Right stick</b> (or hold <b>LB</b> + D-pad) moves the cursor · <b>A</b> clicks · <b>Start</b> pause · <b>Select / Y</b> toggles 1P/2P/3P/4P · <b>Hold Start</b> (1.5 s) back to menu · <b>Select + Start</b> closes the game'}
 
 /* ---------------- teclado real ---------------- */
 var enterHeld=false;
@@ -272,6 +273,7 @@ function frame(now){
       }
     }
     if(rm&&!lb&&!captMode)want[scheme==='1P'?'KeyE':(['KeyE','ControlRight','KeyU','KeyB'][slot]||'KeyE')]=1;
+    if(!pb.swallow&&!kMode&&B(g,5)&&!lb&&!captMode)want[scheme==='1P'?'KeyQ':(['KeyQ','ShiftRight','KeyP','KeyY'][slot]||'KeyQ')]=1;   // RB: arremessa a bomba (com a luva)
     if(eBomb&&cur.active)clickEdge='down';
     if(!bomb&&cur.down&&pb.wasClick){clickEdge='up'}
     if(bomb&&cur.active)pb.wasClick=true;else if(!bomb)pb.wasClick=false;

@@ -15,6 +15,10 @@ package actionSprite
       
       protected var _remoteKey:int;
       
+      protected var _throwKey:int;
+      
+      protected var _throwStage:Boolean;
+      
       protected var _remoteStage:Boolean;
       
       protected var _downKey:int;
@@ -67,6 +71,8 @@ package actionSprite
       {
          _robot.command = this;
          _remoteKey = -1;
+         _throwKey = -1;
+         _throwStage = false;
          _remoteStage = false;
          _UpStage = false;
          _DownStage = false;
@@ -79,6 +85,7 @@ package actionSprite
       override internal function startListener() : void
       {
          _remoteStage = false;
+         _throwStage = false;
          _listenerStage.addEventListener(KeyboardEvent.KEY_DOWN,DownHandle);
          _listenerStage.addEventListener(KeyboardEvent.KEY_UP,UpHandle);
       }
@@ -136,6 +143,13 @@ package actionSprite
                   break;
                case _bombKey:
                   _control.bomb(_robot);
+                  break;
+               case _throwKey:
+                  if(!_throwStage)
+                  {
+                     _throwStage = true;
+                     BombShoes.tryThrow(_robot);
+                  }
                   break;
                case _remoteKey:
                   if(!_remoteStage)
@@ -217,6 +231,11 @@ package actionSprite
          _bombKey = param1;
       }
       
+      internal function set throwKey(param1:int) : void
+      {
+         _throwKey = param1;
+      }
+      
       internal function set remoteKey(param1:int) : void
       {
          _remoteKey = param1;
@@ -270,6 +289,9 @@ package actionSprite
                   break;
                case _remoteKey:
                   _remoteStage = false;
+                  break;
+               case _throwKey:
+                  _throwStage = false;
             }
          }
       }

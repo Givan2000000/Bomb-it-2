@@ -3,6 +3,18 @@
 Última atualização: 2026-12-22 · branch de trabalho: `arremesso` (antiga `fixing`; correções da bomba relógio e Select+Start já na `main`).
 Este arquivo existe para que o trabalho continue em **outra sessão ou outra conta** sem depender de arquivos de uma conversa. Veja também [`docs/SCREENS.md`](docs/SCREENS.md), [`docs/HD_RENDER.md`](docs/HD_RENDER.md), [`docs/MULTIPLAYER_4P.md`](docs/MULTIPLAYER_4P.md).
 
+## Trampolim do mapa Disco (2026-12-22; testado pelo autor, unido à `main`)
+
+- Corrigido robô preso em bloco: o salto é cancelado se o destino tiver bloco. Testado no navegador (J1, cenário montado): destino bloqueado, destino livre e novo salto após cancelamento. Não testado: IA.
+
+## Arremesso no RB (2026-12-22; falta o autor testar no Windows)
+
+- **Uma só luva, a branca** (`BombShoes.as`): chuta a bomba ao empurrar e arremessa com **RB**. A luva vermelha foi removida a pedido do autor (demorava a aparecer).
+- O RB arremessa a bomba à frente por cima do bloco (ou da sequência) até a primeira casa livre. Com um bloco logo depois da bomba, o chute não age. Empurrar **não** arremessa.
+- A bomba **embaixo do robô** também é arremessada na direção do olhar: cai na primeira casa livre a partir de 2 casas à frente (se não houver, na vizinha). Testado no navegador (J1, para a direita).
+- Teclas internas: J1 `Q`, J2 `Shift`, J3 `P`, J4 `Y`. A IA não arremessa.
+- Testado no navegador (J1, cenário montado): arremessa soltando ou segurando a direção. Não retestados: chute em caminho livre, J2–J4.
+
 ## Estado atual
 
 - Jogo recompilado (`assets/1123-4p.swf`) em **16:9 (palco 780×450)**, mapas de 23 colunas, **até 4 jogadores** e gráficos em alta resolução (`hd`, padrão **3**).
