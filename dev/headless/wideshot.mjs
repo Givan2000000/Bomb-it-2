@@ -1,0 +1,21 @@
+// Captura título + partida. Uso: node wideshot.mjs <nome> [query extra] [tema: winter|random] [largura x altura]
+import {chromium} from 'playwright-core';
+import sparticuz from '@sparticuz/chromium';
+const name=process.argv[2]||'base', q=process.argv[3]||'', vw=+(process.argv[4]||1920), vh=+(process.argv[5]||1080);
+const exe=await sparticuz.executablePath();
+const b=await chromium.launch({executablePath:exe,headless:true,args:[...sparticuz.args.filter(a=>!a.startsWith('--headless')),'--autoplay-policy=no-user-gesture-required']});
+const page=await (await b.newContext({viewport:{width:vw,height:vh}})).newPage();
+page.on('pageerror',e=>console.log('PAGEERR',e.message));
+await page.goto('http://localhost:8080/?auto=1&nav=0&hd=2'+q);
+await page.waitForFunction(()=>window.__ready,{timeout:60000});
+await page.evaluate(()=>{const d=document.getElementById('dbg');if(d)d.remove();document.getElementById('toast').style.display='none'});
+await page.waitForTimeout(9000);
+await page.screenshot({path:`dev/headless/shots/${name}_title.png`});
+const MX=+(process.env.MX||90); const tap=async(x,y,w=1200)=>{await page.evaluate(([x,y])=>__bomb.tapAt(x,y),[x+MX,y]);await page.waitForTimeout(w)};
+await tap(505,135,1800); await page.screenshot({path:`dev/headless/shots/${name}_settings.png`});
+await tap(309,332,1000); await tap(290,243,1000);
+await tap(405,425,5000); await page.screenshot({path:`dev/headless/shots/${name}_charsel.png`});
+await page.evaluate(()=>{__bomb.sendKey('keydown','Space');setTimeout(()=>__bomb.sendKey('keyup','Space'),80)});
+await page.waitForTimeout(32000);
+await page.screenshot({path:`dev/headless/shots/${name}_game.png`});
+await b.close(); console.log('ok');
