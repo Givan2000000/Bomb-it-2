@@ -3,7 +3,7 @@
 Última atualização: 2026-12-22 · branch de trabalho: `arremesso` (antiga `fixing`; correções da bomba relógio e Select+Start já na `main`).
 Este arquivo existe para que o trabalho continue em **outra sessão ou outra conta** sem depender de arquivos de uma conversa. Veja também [`docs/SCREENS.md`](docs/SCREENS.md), [`docs/HD_RENDER.md`](docs/HD_RENDER.md), [`docs/MULTIPLAYER_4P.md`](docs/MULTIPLAYER_4P.md).
 
-## Trampolim do mapa Disco (2026-12-22; falta o autor testar no Windows)
+## Trampolim do mapa Disco (2026-12-22; testado pelo autor, unido à `main`)
 
 - Corrigido robô preso em bloco: o salto é cancelado se o destino tiver bloco. Testado no navegador (J1, cenário montado): destino bloqueado, destino livre e novo salto após cancelamento. Não testado: IA.
 
