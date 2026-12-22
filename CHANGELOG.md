@@ -3,7 +3,7 @@
 Formato: mais recente primeiro. Mudanças de comportamento do jogo/app devem ser listadas aqui.
 
 ## [Não lançado]
-- **Luva vermelha e arremesso no RB**: novo item (alternado com a luva branca); com ele, o RB arremessa a bomba à frente por cima dos blocos. Fontes: `PlaneProp.as`, `Person.as`, `Game.as`, `Bomb.as`, `Box.as`, `bridge.js`.
+- **Luva branca chuta e arremessa**: empurrar chuta; **RB** arremessa a bomba à frente por cima dos blocos. Fontes: `BombShoes.as`, `Person.as`, `Game.as`, `Bomb.as`, `bridge.js`.
 - **Somente Windows**: removidos o empacotamento e os arquivos do alvo anterior, além do código específico dele em `bridge.js`.
 > Nota (2026-12-17): as branches citadas nas entradas abaixo (`title-focustest1`, `wip/title-focus`, `wip/pixel-grab`) foram unificadas na `main` e apagadas; o conteúdo de todas está na `main`.
 ### Widescreen — correções (branch `wip/widescreen`)

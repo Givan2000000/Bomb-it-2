@@ -872,16 +872,16 @@ package actionSprite
          switch(_gameMode)
          {
             case "arcade":
-               _mapPropArr.push(PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,BombShoes,PlaneProp,BombShoes,PlaneProp,BombShoes,PlaneProp,BombShoes,PlaneProp,NombrilProp,InvincibilityProp,LifeProp,SinkerProp,SinkerProp,LauncherProp,ThrowerProp,ThrowerProp,LaserGunProp,LaserGunProp,ShotgunProp,ShotgunProp,TelecontrolProp,MineProp);
+               _mapPropArr.push(PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,PowProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,NumProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,SpeedProp,BombShoes,BombShoes,BombShoes,BombShoes,BombShoes,BombShoes,BombShoes,BombShoes,NombrilProp,InvincibilityProp,LifeProp,SinkerProp,SinkerProp,LauncherProp,ThrowerProp,ThrowerProp,LaserGunProp,LaserGunProp,ShotgunProp,ShotgunProp,TelecontrolProp,MineProp);
                break;
             case "kill":
                _mapPropArr.push(LauncherProp,LauncherProp,ThrowerProp,ThrowerProp,ThrowerProp,LaserGunProp,LaserGunProp,LaserGunProp,ShotgunProp,ShotgunProp,ShotgunProp,TelecontrolProp,TelecontrolProp,MineProp,MineProp,InvincibilityProp);
                break;
             case "collect":
-               _mapPropArr.push(PowProp,PowProp,PowProp,PowProp,PowProp,NumProp,NumProp,NumProp,NumProp,NumProp,SpeedProp,SpeedProp,BombShoes,PlaneProp,NombrilProp,InvincibilityProp,SinkerProp,LauncherProp,ThrowerProp,LaserGunProp,ShotgunProp,TelecontrolProp,MineProp);
+               _mapPropArr.push(PowProp,PowProp,PowProp,PowProp,PowProp,NumProp,NumProp,NumProp,NumProp,NumProp,SpeedProp,SpeedProp,BombShoes,BombShoes,NombrilProp,InvincibilityProp,SinkerProp,LauncherProp,ThrowerProp,LaserGunProp,ShotgunProp,TelecontrolProp,MineProp);
                break;
             case "color":
-               _mapPropArr.push(PowProp,PowProp,PowProp,PowProp,PowProp,NumProp,NumProp,NumProp,NumProp,NumProp,SpeedProp,SpeedProp,BombShoes,PlaneProp,NombrilProp,InvincibilityProp,SinkerProp,LauncherProp,ThrowerProp,LaserGunProp,ShotgunProp,TelecontrolProp,MineProp);
+               _mapPropArr.push(PowProp,PowProp,PowProp,PowProp,PowProp,NumProp,NumProp,NumProp,NumProp,NumProp,SpeedProp,SpeedProp,BombShoes,BombShoes,NombrilProp,InvincibilityProp,SinkerProp,LauncherProp,ThrowerProp,LaserGunProp,ShotgunProp,TelecontrolProp,MineProp);
          }
       }
       

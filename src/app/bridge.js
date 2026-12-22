@@ -180,8 +180,8 @@ function toggleScheme(){
   toast(schemeName(),3600)
 }
 function helpText(){return PT
-  ?'<b>Direcional / analógico</b> mover · <b>A / B / X</b> bomba e confirmar · <b>RT</b> bomba relógio · <b>RB</b> arremessa (luva vermelha) · <b>Analógico direito</b> (ou segure <b>LB</b> + direcional) move o cursor · <b>A</b> clica · <b>Start</b> pausa · <b>Select / Y</b> alterna 1P/2P/3P/4P · <b>Segure Start</b> (1,5 s) volta ao menu · <b>Select + Start</b> fecha o jogo'
-  :'<b>D-pad / stick</b> move · <b>A / B / X</b> bomb &amp; confirm · <b>RT</b> clock (remote) bomb · <b>RB</b> throw (red glove) · <b>Right stick</b> (or hold <b>LB</b> + D-pad) moves the cursor · <b>A</b> clicks · <b>Start</b> pause · <b>Select / Y</b> toggles 1P/2P/3P/4P · <b>Hold Start</b> (1.5 s) back to menu · <b>Select + Start</b> closes the game'}
+  ?'<b>Direcional / analógico</b> mover · <b>A / B / X</b> bomba e confirmar · <b>RT</b> bomba relógio · <b>RB</b> arremessa (com a luva) · <b>Analógico direito</b> (ou segure <b>LB</b> + direcional) move o cursor · <b>A</b> clica · <b>Start</b> pausa · <b>Select / Y</b> alterna 1P/2P/3P/4P · <b>Segure Start</b> (1,5 s) volta ao menu · <b>Select + Start</b> fecha o jogo'
+  :'<b>D-pad / stick</b> move · <b>A / B / X</b> bomb &amp; confirm · <b>RT</b> clock (remote) bomb · <b>RB</b> throw (with the glove) · <b>Right stick</b> (or hold <b>LB</b> + D-pad) moves the cursor · <b>A</b> clicks · <b>Start</b> pause · <b>Select / Y</b> toggles 1P/2P/3P/4P · <b>Hold Start</b> (1.5 s) back to menu · <b>Select + Start</b> closes the game'}
 
 /* ---------------- teclado real ---------------- */
 var enterHeld=false;
@@ -273,7 +273,7 @@ function frame(now){
       }
     }
     if(rm&&!lb&&!captMode)want[scheme==='1P'?'KeyE':(['KeyE','ControlRight','KeyU','KeyB'][slot]||'KeyE')]=1;
-    if(!pb.swallow&&!kMode&&B(g,5)&&!lb&&!captMode)want[scheme==='1P'?'KeyQ':(['KeyQ','ShiftRight','KeyP','KeyY'][slot]||'KeyQ')]=1;   // RB: arremessa a bomba (luva vermelha)
+    if(!pb.swallow&&!kMode&&B(g,5)&&!lb&&!captMode)want[scheme==='1P'?'KeyQ':(['KeyQ','ShiftRight','KeyP','KeyY'][slot]||'KeyQ')]=1;   // RB: arremessa a bomba (com a luva)
     if(eBomb&&cur.active)clickEdge='down';
     if(!bomb&&cur.down&&pb.wasClick){clickEdge='up'}
     if(bomb&&cur.active)pb.wasClick=true;else if(!bomb)pb.wasClick=false;

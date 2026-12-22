@@ -3,12 +3,12 @@
 Última atualização: 2026-12-22 · branch de trabalho: `arremesso` (antiga `fixing`; correções da bomba relógio e Select+Start já na `main`).
 Este arquivo existe para que o trabalho continue em **outra sessão ou outra conta** sem depender de arquivos de uma conversa. Veja também [`docs/SCREENS.md`](docs/SCREENS.md), [`docs/HD_RENDER.md`](docs/HD_RENDER.md), [`docs/MULTIPLAYER_4P.md`](docs/MULTIPLAYER_4P.md).
 
-## Arremesso no RB (implementado em 2026-12-22; falta o autor testar no Windows)
+## Arremesso no RB (2026-12-22; falta o autor testar no Windows)
 
-- Luva vermelha (`PlaneProp.as`): encostar na bomba, virar para ela e apertar **RB**; ela pula o bloco (ou a sequência) até a primeira casa livre. Sem bloco depois da bomba, nada acontece. Empurrar **não** arremessa (decisão do autor).
-- Teclas internas: J1 `Q`, J2 `Shift`, J3 `P`, J4 `Y` (`Game.resetKey` → `Person.throwKey`).
-- A luva cai nos blocos alternada com a branca (nos modos que já tinham a branca). A IA não usa.
-- Testado no navegador com um cenário montado (J1): com luva arremessa, sem luva não. J2–J4 e o sorteio do item não foram testados.
+- **Uma só luva, a branca** (`BombShoes.as`): chuta a bomba ao empurrar e arremessa com **RB**. A luva vermelha foi removida a pedido do autor (demorava a aparecer).
+- O RB arremessa a bomba à frente por cima do bloco (ou da sequência) até a primeira casa livre. Com um bloco logo depois da bomba, o chute não age. Empurrar **não** arremessa.
+- Teclas internas: J1 `Q`, J2 `Shift`, J3 `P`, J4 `Y`. A IA não arremessa.
+- Testado no navegador (J1, cenário montado): arremessa soltando ou segurando a direção. Não retestados: chute em caminho livre, J2–J4.
 
 ## Estado atual
 

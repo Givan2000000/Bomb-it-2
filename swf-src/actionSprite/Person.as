@@ -148,7 +148,7 @@ package actionSprite
                   if(!_throwStage)
                   {
                      _throwStage = true;
-                     PlaneProp.tryThrow(_robot);
+                     BombShoes.tryThrow(_robot);
                   }
                   break;
                case _remoteKey:
