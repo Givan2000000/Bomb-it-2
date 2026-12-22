@@ -168,6 +168,7 @@ function schemeName(){
   if(scheme==='2P') return PT?'2 jogadores: J1 = controle 1 (WASD + Espaço) · J2 = controle 2 (setas + Enter)':'2 players: P1 = pad 1 (WASD + Space) · P2 = pad 2 (arrows + Enter)';
   return PT?'1 jogador: setas + Espaço':'1 player: arrows + Space';
 }
+function closeApp(){window.close()}
 function goMenu(){toast(PT?'Voltando ao menu…':'Back to the menu…',1500);setTimeout(function(){location.reload()},350)}
 function toggleScheme(){
   if(scheme==='1P') scheme='2P';
@@ -178,8 +179,8 @@ function toggleScheme(){
   toast(schemeName(),3600)
 }
 function helpText(){return PT
-  ?'<b>Direcional / analógico</b> mover · <b>A / B / X</b> bomba e confirmar · <b>RT</b> bomba relógio · <b>Analógico direito</b> (ou segure <b>LB</b> + direcional) move o cursor · <b>A</b> clica · <b>Start</b> pausa · <b>Select / Y</b> alterna 1P/2P/3P/4P · <b>Segure Start</b> (1,5 s) volta ao menu'
-  :'<b>D-pad / stick</b> move · <b>A / B / X</b> bomb &amp; confirm · <b>RT</b> clock (remote) bomb · <b>Right stick</b> (or hold <b>LB</b> + D-pad) moves the cursor · <b>A</b> clicks · <b>Start</b> pause · <b>Select / Y</b> toggles 1P/2P/3P/4P · <b>Hold Start</b> (1.5 s) back to menu'}
+  ?'<b>Direcional / analógico</b> mover · <b>A / B / X</b> bomba e confirmar · <b>RT</b> bomba relógio · <b>Analógico direito</b> (ou segure <b>LB</b> + direcional) move o cursor · <b>A</b> clica · <b>Start</b> pausa · <b>Select / Y</b> alterna 1P/2P/3P/4P · <b>Segure Start</b> (1,5 s) volta ao menu · <b>Select + Start</b> fecha o jogo'
+  :'<b>D-pad / stick</b> move · <b>A / B / X</b> bomb &amp; confirm · <b>RT</b> clock (remote) bomb · <b>Right stick</b> (or hold <b>LB</b> + D-pad) moves the cursor · <b>A</b> clicks · <b>Start</b> pause · <b>Select / Y</b> toggles 1P/2P/3P/4P · <b>Hold Start</b> (1.5 s) back to menu · <b>Select + Start</b> closes the game'}
 
 /* ---------------- teclado real ---------------- */
 var enterHeld=false;
@@ -222,6 +223,7 @@ function frame(now){
     var up=B(g,12)||ay<-.5,dn=B(g,13)||ay>.5,lf=B(g,14)||ax<-.5,rt=B(g,15)||ax>.5;
     var bomb=B(g,0)||B(g,1)||B(g,2),edge=function(i){var v=B(g,i),e=v&&!pb[i];pb[i]=v;return e};
     var eBomb=false;{var v=bomb,e=v&&!pb.bomb;pb.bomb=v;eBomb=e}
+    if(B(g,8)&&B(g,9)){closeApp();return}   // Select + Start juntos: fecha o jogo
     var eStart=edge(9),eSel=edge(8),eY=edge(3);
     if(pb.swallow&&!(B(g,0)||B(g,1)||B(g,2)||B(g,9)))pb.swallow=false;
     if(g.buttons&&B(g,9)&&!nav.on&&!pb.swallow){
@@ -366,7 +368,7 @@ function ready(){
     startRuffle();
   };
   window.addEventListener('keydown',go,true);window.addEventListener('pointerdown',go,true);
-  var poll=setInterval(function(){var p=connected();for(var i=0;i<p.length;i++)if(B(p[i],0)||B(p[i],1)||B(p[i],9)){go();return}},120);
+  var poll=setInterval(function(){var p=connected();for(var i=0;i<p.length;i++)if(B(p[i],8)&&B(p[i],9)){closeApp();return}else if(B(p[i],0)||B(p[i],1)||B(p[i],9)){go();return}},120);
   if(/[?&]auto=1/.test(location.search))go();
 }
 if(typeof WebAssembly!=='object'){$('stmsg').textContent='Este aparelho nao suporta WebAssembly.'}

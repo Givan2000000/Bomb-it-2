@@ -31,6 +31,10 @@ package actionSprite
          {
             param1.bombHandleSurrogate = useWeapon;
          }
+         else
+         {
+            param1.initBombHandle();
+         }
       }
       
       internal function remoteUse() : void
