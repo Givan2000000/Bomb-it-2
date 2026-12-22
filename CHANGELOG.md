@@ -2,6 +2,10 @@
 
 Formato: mais recente primeiro. Mudanças de comportamento do jogo/app devem ser listadas aqui.
 
+## 2026-12-22 — Trampolim não joga o robô dentro de blocos
+
+- `SpringBoard.as`: se a casa de destino (2 à frente) tem bloco, o salto não acontece e o robô anda normalmente; o trampolim volta a funcionar ao virar para um lado livre ou quando o bloco for destruído.
+
 ## [Não lançado]
 - **Arremesso da bomba embaixo do robô (RB)**: a bomba na casa do robô (ou ainda parcialmente embaixo dele) é arremessada na direção do olhar e cai na primeira casa livre a partir de 2 casas à frente (se não houver, na casa vizinha). Antes só a bomba à frente, com um bloco depois, era arremessada. Fonte: `BombShoes.as`.
 - **Luva branca chuta e arremessa**: empurrar chuta; **RB** arremessa a bomba à frente por cima dos blocos. Fontes: `BombShoes.as`, `Person.as`, `Game.as`, `Bomb.as`, `bridge.js`.
