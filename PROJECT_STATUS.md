@@ -1,6 +1,6 @@
 # PROJECT_STATUS — Bomb It 2 widescreen (Windows)
 
-Última atualização: 2026-12-20 · branch de trabalho: `fixing` (a `main` tem o estado inicial do projeto widescreen).
+Última atualização: 2026-12-22 · branch de trabalho: `arremesso` (antiga `fixing`; correções da bomba relógio e Select+Start já na `main`).
 Este arquivo existe para que o trabalho continue em **outra sessão ou outra conta** sem depender de arquivos de uma conversa. Veja também [`docs/SCREENS.md`](docs/SCREENS.md), [`docs/HD_RENDER.md`](docs/HD_RENDER.md), [`docs/MULTIPLAYER_4P.md`](docs/MULTIPLAYER_4P.md).
 
 ## Estado atual

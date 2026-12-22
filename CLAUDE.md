@@ -2,7 +2,7 @@
 
 Estas regras valem para **qualquer sessão ou conta do Claude** que trabalhe neste repositório. Leia este arquivo, `PROJECT_STATUS.md` e `CHANGELOG.md` **antes de começar**.
 
-- Repositório oficial: https://github.com/Givan2000000/bombitport.git (privado) · branch principal: `main`
+- Repositório oficial: https://github.com/Givan2000000/Bomb-it-2.git · branch de trabalho: `arremesso`
 - O estado do projeto vive **neste repositório**, não na memória de uma conversa. O container de uma sessão é descartado: o que não está no GitHub pode ser perdido.
 
 ## 1. Início de sessão
@@ -15,9 +15,9 @@ Estas regras valem para **qualquer sessão ou conta do Claude** que trabalhe nes
 ## 2. Sincronização com o GitHub
 
 - **Commit + push ao concluir cada funcionalidade importante** (commits pequenos, mensagem em português, descrevendo o "porquê").
-- **Checkpoint a cada ~30 minutos de trabalho**, mesmo com a tarefa incompleta (`tools/sync.sh checkpoint "mensagem"`). Trabalho inacabado vai para uma branch `wip/<assunto>`, **não** para a `main`, se puder quebrar o jogo.
+- **Checkpoint a cada ~30 minutos de trabalho**, mesmo com a tarefa incompleta (`tools/sync.sh checkpoint "mensagem"`). Trabalho inacabado vai para uma branch `wip/<assunto>`, **não** para a `arremesso`, se puder quebrar o jogo.
 - **Antes de refatoração grande**: commit de segurança (e, se arriscado, trabalhar numa branch).
-- Hoje existe **uma única branch, `main`** (as antigas foram unificadas em 2026-12-17). Experimentos arriscados continuam indo para `wip/<assunto>` e voltam à `main` por merge simples (sem force push); apagar uma branch só depois de conferir que está contida na `main` (`git merge-base --is-ancestor`).
+- O desenvolvimento continua na branch **`arremesso`** (antiga `fixing`, unida à `main` em 2026-12-22). Experimentos arriscados continuam indo para `wip/<assunto>` e voltam à `arremesso` por merge simples (sem force push); apagar uma branch só depois de conferir que está contida na `arremesso` (`git merge-base --is-ancestor`).
 - Não acumular alterações locais sem sincronizar.
 - Antes de cada push: `git fetch` e conferir divergência. Se o remoto avançou, integrar com merge/rebase **local sem reescrever histórico já publicado**, resolver conflitos preservando as duas partes funcionais, testar e só então enviar.
 
