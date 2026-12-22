@@ -1,5 +1,5 @@
 // Gera build/app/: copia o código do app e embute o Ruffle (WebAssembly "vanilla") e o SWF como data: URLs em arquivos .js.
-// Motivo: na TV o app abre via file://, onde fetch/XHR de arquivos locais não é confiável.
+// Motivo: assim o app carrega tudo sem depender de fetch/XHR de arquivos locais.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -12,11 +12,10 @@ if (!fs.existsSync(path.join(ruffleDir, 'ruffle.js'))) throw new Error('Ruffle n
 fs.rmSync(out, {recursive: true, force: true});          // só apaga a própria pasta de build
 fs.mkdirSync(path.join(out, 'data'), {recursive: true});
 
-// código do app + arquivos webOS (appinfo, ícones)
+// código do app
 for (const f of fs.readdirSync(path.join(root, 'src', 'app'))) fs.copyFileSync(path.join(root, 'src', 'app', f), path.join(out, f));
-for (const f of fs.readdirSync(path.join(root, 'src', 'webos'))) fs.copyFileSync(path.join(root, 'src', 'webos', f), path.join(out, f));
 
-// Ruffle (JS) + WebAssembly compatível com Chromium 94 (sem extensões: reference-types só chega no Chromium 96)
+// Ruffle (JS) + WebAssembly na variante sem extensões
 fs.copyFileSync(path.join(ruffleDir, 'ruffle.js'), path.join(out, 'ruffle.js'));
 const wasm = fs.readdirSync(ruffleDir).find(f => /^ruffle_web-wasm_mvp_bg\..+\.wasm$/.test(f));
 if (!wasm) throw new Error('wasm "mvp" do Ruffle não encontrado (versão do pacote mudou?)');
@@ -28,4 +27,4 @@ fs.writeFileSync(path.join(out, 'data', 'swf.js'), `window.__SWF_URL="data:appli
 
 const kb = f => (fs.statSync(f).size / 1024).toFixed(0) + ' KB';
 console.log('build/app pronto:');
-for (const f of ['index.html', 'bridge.js', 'appinfo.json', 'ruffle.js', 'data/wasm.js', 'data/swf.js']) console.log('  ', f.padEnd(14), kb(path.join(out, f)));
+for (const f of ['index.html', 'bridge.js', 'ruffle.js', 'data/wasm.js', 'data/swf.js']) console.log('  ', f.padEnd(14), kb(path.join(out, f)));
