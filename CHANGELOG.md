@@ -2,6 +2,10 @@
 
 Formato: mais recente primeiro. Mudanças de comportamento do jogo/app devem ser listadas aqui.
 
+## 2026-12-23 — Praia: vestígio no chão ao lado da piscina
+
+- `Beach.as`: os cortes do fundo 16:9 passavam pela piscina e duplicavam pedaços da borda na areia. Movidos de 195/315 para 180/330.
+
 ## 2026-12-22 — Trampolim não joga o robô dentro de blocos
 
 - `SpringBoard.as`: se a casa de destino (2 à frente) tem bloco, o salto não acontece e o robô anda normalmente; o trampolim volta a funcionar ao virar para um lado livre ou quando o bloco for destruído.

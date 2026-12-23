@@ -31,7 +31,7 @@ package actionSprite.mapData
          _mapMaster.beginNum = 11;
          _loc1_ = getDefinitionByName("BackGround_Beach") as Class;
          _loc2_ = new _loc1_();
-         _loc4_ = UiManager.wideBitmap(_loc2_,640,480,195,315);
+         _loc4_ = UiManager.wideBitmap(_loc2_,640,480,180,330);
          _container.addChild(_loc4_);
          _container.x = _game.excursionX;
          _container.y = _game.excursionY;
