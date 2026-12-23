@@ -1,0 +1,12 @@
+{
+  "id": "com.givan.bombit2",
+  "version": "0.1.0",
+  "vendor": "Givan",
+  "type": "web",
+  "requiredACG": [],
+  "main": "start.html",
+  "title": "Bomb It 2",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "resolution": "1920x1080"
+}
